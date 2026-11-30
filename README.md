@@ -30,12 +30,13 @@
 
 | Pack nodes | Core node | Notes |
 |---|---|---|
-| `ConditioningFreeze`, `ConditioningUnfreeze` | `SaveConditioning`, `ConditioningLoader` | Old `.pt` freezes don't load in core; re-save first. Core saves single-entry conditioning only. |
-| `StringInline`, `StringInline5` | `StringFormat` | `{{text_a}}` → `{a}`; literal braces must be doubled. |
-| `ListStringIndex` | `GetItemFromList` | Returns the item's own type, not str. |
-| `SolidColorImage` | `EmptyImage` | Core color is an RGB int; no alpha or color names. |
+| `ConditioningFreeze`, `ConditioningUnfreeze` | `SaveConditioning`, `ConditioningLoader` | Core saves to `output/` and loads from `models/embeddings/`. |
+| `StringInline`, `StringInline5` | `StringFormat` | Core uses `{a}` instead of `{{text_a}}`. |
+| `ListStringIndex` | `GetItemFromList` | Core keeps the item's original type. |
+| `SolidColorImage` | `EmptyImage` |  |
 
 <sub>*The nodes above may be retired over time in favor of their new core counterparts.</sub>
+
 
 
 # 24/11 Latest Update
