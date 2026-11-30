@@ -1,3 +1,43 @@
+| Pack nodes | Perks |
+|---|---|
+| `Input` | One text box that turns into a number, true/false or text, so you don't need a separate node for each type. |
+| `Any` | Works with any type. |
+| `Switch` | Error-free lazy switch: the branch you switch off never runs, so it can't fail the run. |
+| `LoadImages`, `LoadImagesBlaze` | Loads a whole folder from anywhere on disk as a list, so you can batch-run every image through the same workflow. Blaze loads images in parallel for much faster loading of large folders. |
+| `LoadImageNewest` | Loads the newest images in a folder; point it at your output folder and each run's result feeds the next without re-uploading. |
+| `LoadImageFull` | Also outputs the filename, caption and metadata. |
+| `SaveImages` | Also saves jpg and bmp, with your own metadata text. |
+| `Concatenate` | Builds one prompt from up to 9 parts, so you can toggle pieces on and off without leftover commas. |
+| `StringToList` | Turns multiline text into multiple prompts, so one text box batch-runs a prompt per line. |
+| `ListDisplay` | Turns any folder into a file dropdown, so you can pick files kept outside ComfyUI. |
+| `FloatExact`, `FloatNormalized`, `Float10` | Ready-made 0–1 and ±10 ranges with a 0.01 step. |
+| `ImageResolutionCap` | Shrinks only images that are too big, so one workflow handles any input size without upscaling small ones. |
+| `ImageAspectRatioCrop` | Crops to the closest size from your list, so any input lands on a resolution your model likes. |
+| `MaskAspectRatioBBox` | Grows a mask's area to the closest size from your list, so inpainting crops come out model-friendly. |
+| `UncropImage`, `UncropMask` | Puts an edited crop back where it came from, so you can fix a small area at full detail. |
+| `BorderMaskDetector` | Finds plain borders and crops them off, so letterboxed images are ready to edit. |
+| `MaskOpacity` | One 0–1 slider for mask strength. |
+| `ConditioningMerge`, `ConditioningMergeMulti`, `ConditioningMergeList` | Blends several prompts into one, so you can mix subjects or styles in a single generation. |
+| `RebalanceCFG` | Shifts weight between two prompts over the generation, so one shapes the layout and the other the finish. |
+| `StepRebalance` | Switches prompts partway through, so composition and details can come from different prompts. |
+| `SigmasRebalance` | Splits sampling into two stages, so a second model or refiner can take over cleanly. |
+| `SamplerRebalance` | Adds fine detail inside one sampler, without a second pass. |
+| `LoraLoaderBlock`, `Krea2LoraLoaderBlock`, `MOSSImageLoraLoaderBlock`, `MiniMaxH3LoraLoaderBlock`, `MiniMaxH3ImageLoraLoaderBlock` | Weights each part of the model a LoRA touches separately, so you keep what you want from a LoRA without it taking over the image. |
+| `LoraFolderBulkBlocks`, `LoraFolderBulkBlocksMossImage`, `LoraFolderBulkBlocksH3`, `LoraFolderBulkBlocksH3Image` | Loads a whole LoRA folder at once, with each part of the model weighted across the set, so big collections stack without frying the image. |
+| `RebalanceGuider`, `RebalanceGuiderB`, `QwenVLListEncodeRebalance`, `QwenVLImageEmbedsEncode`, `QwenVLImageEmbedsMerge`, `ConditioningKrea2Rebalance`, `ConditioningIdeogram4Rebalance`, `Krea2EncodeRebalance`, `Ideogram4EncodeRebalance`, `Krea2EditRebalance`, `Krea2EditRebalanceSteering`, `Ideogram4EditRebalance` | Specific tools: guiders for negative prompting on models without CFG, plus Krea 2, Ideogram 4 and Qwen-VL nodes to pose with multiple references, edit images in one node and capture a style from a whole folder. |
+
+## Nodes that made their way to the official ComfyUI
+
+| Pack nodes | Core node | Notes |
+|---|---|---|
+| `ConditioningFreeze`, `ConditioningUnfreeze` | `SaveConditioning`, `ConditioningLoader` | Old `.pt` freezes don't load in core; re-save first. Core saves single-entry conditioning only. |
+| `StringInline`, `StringInline5` | `StringFormat` | `{{text_a}}` → `{a}`; literal braces must be doubled. |
+| `ListStringIndex` | `GetItemFromList` | Returns the item's own type, not str. |
+| `SolidColorImage` | `EmptyImage` | Core color is an RGB int; no alpha or color names. |
+
+<sub>*The nodes above may be retired over time in favor of their new core counterparts.</sub>
+
+
 # 24/11 Latest Update
 * New sampling nodes
 * Block-weighted LoRA loaders for MOSS-Image and MiniMax H3 / H3 Image
